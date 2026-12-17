@@ -1,0 +1,185 @@
+{
+  // GFOS Windows 11-inspired bottom taskbar
+  "layer": "top",
+  "position": "bottom",
+  "height": 48,
+  "spacing": 2,
+  "exclusive": true,
+  "passthrough": false,
+  "gtk-layer-shell": true,
+  "reload_style_on_change": true,
+
+  "modules-left": [
+    "custom/apps"
+  ],
+
+  "modules-center": [
+    "custom/start",
+    "custom/pin-files",
+    "custom/pin-browser",
+    "custom/pin-notes",
+    "custom/pin-photos",
+    "custom/sep",
+    "wlr/taskbar"
+  ],
+
+  "modules-right": [
+    "tray",
+    "group/quicksettings",
+    "clock",
+    "custom/notification",
+    "custom/power"
+  ],
+
+  "custom/apps": {
+    "format": "\uf00a  All Apps",
+    "tooltip-format": "Browse all installed apps",
+    "on-click": "pkill -x nwg-drawer || nwg-drawer -ovl -is 56 -c 6"
+  },
+
+  "custom/start": {
+    "format": "\uf009",
+    "tooltip-format": "Start & Search (Windows key)\nRight-click for All Apps",
+    "on-click": "gfos-launcher",
+    "on-click-right": "pkill -x nwg-drawer || nwg-drawer -ovl -is 56 -c 6"
+  },
+
+  "custom/pin-files": {
+    "format": "\uf07b",
+    "tooltip-format": "Files (Win + E)",
+    "on-click": "thunar"
+  },
+
+  "custom/pin-browser": {
+    "format": "\uf0ac",
+    "tooltip-format": "Firefox Web Browser",
+    "on-click": "firefox"
+  },
+
+  "custom/pin-notes": {
+    "format": "\uf15c",
+    "tooltip-format": "Notes (Mousepad)",
+    "on-click": "mousepad"
+  },
+
+  "custom/pin-photos": {
+    "format": "\uf03e",
+    "tooltip-format": "Photos",
+    "on-click": "loupe"
+  },
+
+  "custom/sep": {
+    "format": "|",
+    "tooltip": false
+  },
+
+  "wlr/taskbar": {
+    "format": "{icon}",
+    "icon-size": 24,
+    "icon-theme": "Papirus",
+    "spacing": 4,
+    "tooltip-format": "{title}",
+    "on-click": "activate",
+    "on-click-middle": "close",
+    "on-click-right": "minimize",
+    "ignore-list": [
+      "swaync",
+      "nwg-bar",
+      "nwg-drawer"
+    ]
+  },
+
+  "tray": {
+    "icon-size": 16,
+    "spacing": 8
+  },
+
+  "group/quicksettings": {
+    "orientation": "horizontal",
+    "modules": [
+      "network",
+      "pulseaudio",
+      "battery"
+    ]
+  },
+
+  "network": {
+    "format-wifi": "\uf1eb",
+    "format-ethernet": "\uf0e8",
+    "format-disconnected": "\uf071",
+    "tooltip-format-wifi": "Wi-Fi: {essid} ({signalStrength}%)\nClick for Quick Settings",
+    "tooltip-format-ethernet": "Wired: {ifname} ({ipaddr})",
+    "tooltip-format-disconnected": "Not connected to the internet",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "nm-connection-editor"
+  },
+
+  "pulseaudio": {
+    "scroll-step": 5,
+    "format": "{icon}",
+    "format-muted": "\uf026",
+    "format-icons": {
+      "default": ["\uf027", "\uf028"]
+    },
+    "tooltip-format": "Volume: {volume}%\nScroll to adjust · Click for Quick Settings",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "pavucontrol",
+    "on-click-middle": "swayosd-client --output-volume mute-toggle"
+  },
+
+  "battery": {
+    "states": {
+      "warning": 25,
+      "critical": 12
+    },
+    "format": "{icon} {capacity}%",
+    "format-charging": "\uf0e7 {capacity}%",
+    "format-plugged": "\uf1e6 {capacity}%",
+    "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"],
+    "tooltip-format": "{timeTo} ({capacity}%)",
+    "on-click": "swaync-client -t -sw"
+  },
+
+  "clock": {
+    "format": "{:%-I:%M %p\n%m/%d/%Y}",
+    "tooltip-format": "<tt><small>{calendar}</small></tt>",
+    "calendar": {
+      "mode": "month",
+      "weeks-pos": "",
+      "on-scroll": 1,
+      "format": {
+        "months": "<b>{}</b>",
+        "weekdays": "<b>{}</b>",
+        "today": "<span color='#5264d8'><b><u>{}</u></b></span>"
+      }
+    },
+    "on-click": "swaync-client -t -sw"
+  },
+
+  "custom/notification": {
+    "tooltip-format": "Notifications (Win + N)",
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "\uf0f3<span foreground='#d9485b'><sup>•</sup></span>",
+      "none": "\uf0f3",
+      "dnd-notification": "\uf1f6<span foreground='#d9485b'><sup>•</sup></span>",
+      "dnd-none": "\uf1f6",
+      "inhibited-notification": "\uf0f3<span foreground='#d9485b'><sup>•</sup></span>",
+      "inhibited-none": "\uf0f3",
+      "dnd-inhibited-notification": "\uf1f6",
+      "dnd-inhibited-none": "\uf1f6"
+    },
+    "return-type": "json",
+    "exec-if": "which swaync-client",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
+  },
+
+  "custom/power": {
+    "format": "\uf011",
+    "tooltip-format": "Shut down, restart, sleep, or lock",
+    "on-click": "gfos-power"
+  }
+}

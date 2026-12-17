@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Snipping Tool
+GenericName=Screenshot
+Comment=Capture and annotate part of the screen
+Exec=gfos-screenshot region
+Icon=applets-screenshooter
+Terminal=false
+Type=Application
+Categories=Utility;Graphics;
+Keywords=screenshot;capture;snip;screen;

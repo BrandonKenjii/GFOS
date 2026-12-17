@@ -1,0 +1,12 @@
+/* GFOS-Dark ("Twilight") SwayNC palette */
+:root {
+  --cc-bg: rgba(28, 32, 44, 0.95);
+  --card-bg: #252a3a;
+  --card-hover: #30364b;
+  --card-border: #3c435c;
+  --text-color: #eef0f7;
+  --text-muted: #9fa6be;
+  --accent: #8596ff;
+  --accent-text: #151824;
+  --accent-soft: #2f3659;
+}

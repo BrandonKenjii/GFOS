@@ -1,0 +1,187 @@
+@import "colors.css";
+
+* {
+    font-family: "Inter", "Symbols Nerd Font", "Noto Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    min-height: 0;
+    border: none;
+    box-shadow: none;
+}
+
+window#waybar {
+    background-color: @bar_bg;
+    border-top: 1px solid @bar_border;
+    color: @text_primary;
+}
+
+tooltip {
+    background-color: @bar_bg;
+    border: 1px solid @bar_border;
+    border-radius: 10px;
+    color: @text_primary;
+}
+
+tooltip label {
+    padding: 4px 8px;
+    color: @text_primary;
+}
+
+/* Left: All Apps button */
+#custom-apps {
+    margin: 5px 8px;
+    padding: 0 12px;
+    border-radius: 8px;
+    color: @text_primary;
+    background: transparent;
+    transition: background-color 140ms ease;
+}
+
+#custom-apps:hover {
+    background-color: @hover_bg;
+}
+
+/* Center: Start + pinned apps */
+#custom-start,
+#custom-pin-files,
+#custom-pin-browser,
+#custom-pin-notes,
+#custom-pin-photos {
+    margin: 4px 2px;
+    padding: 0 11px;
+    min-width: 18px;
+    font-size: 17px;
+    border-radius: 8px;
+    color: @text_primary;
+    transition: background-color 140ms ease;
+}
+
+#custom-start {
+    color: @accent;
+    font-size: 18px;
+}
+
+#custom-start:hover {
+    background-color: @accent_soft;
+}
+
+#custom-pin-files:hover,
+#custom-pin-browser:hover,
+#custom-pin-notes:hover,
+#custom-pin-photos:hover {
+    background-color: @hover_bg;
+}
+
+#custom-sep {
+    color: @sep_color;
+    margin: 0 6px;
+    font-weight: 300;
+}
+
+/* Open windows taskbar */
+#taskbar {
+    margin: 4px 0;
+}
+
+#taskbar button {
+    margin: 0 2px;
+    padding: 2px 8px;
+    border-radius: 8px;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+#taskbar button:hover {
+    background-color: @hover_bg;
+}
+
+#taskbar button.active {
+    background-color: @active_bg;
+    border-bottom: 3px solid @accent;
+}
+
+#taskbar button.minimized {
+    opacity: 0.65;
+    border-bottom: 3px solid @sep_color;
+}
+
+#taskbar button.urgent {
+    border-bottom: 3px solid @warning;
+}
+
+/* Right: tray, quick settings pill, clock, notifications, power */
+#tray {
+    margin: 5px 4px;
+    padding: 0 8px;
+    border-radius: 8px;
+}
+
+#quicksettings {
+    margin: 5px 2px;
+    padding: 0 6px;
+    border-radius: 8px;
+    transition: background-color 140ms ease;
+}
+
+#quicksettings:hover {
+    background-color: @hover_bg;
+}
+
+#network,
+#pulseaudio,
+#battery {
+    padding: 0 6px;
+    font-size: 14px;
+    color: @text_primary;
+}
+
+#pulseaudio.muted,
+#network.disconnected {
+    color: @text_muted;
+}
+
+#battery.warning {
+    color: @warning;
+}
+
+#battery.critical {
+    color: @danger;
+}
+
+#clock {
+    margin: 4px 2px;
+    padding: 0 10px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    line-height: 1.15;
+    color: @text_primary;
+    transition: background-color 140ms ease;
+}
+
+#clock:hover {
+    background-color: @hover_bg;
+}
+
+#custom-notification,
+#custom-power {
+    margin: 5px 2px;
+    padding: 0 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: @text_primary;
+    transition: background-color 140ms ease;
+}
+
+#custom-power {
+    margin-right: 8px;
+}
+
+#custom-notification:hover {
+    background-color: @hover_bg;
+}
+
+#custom-power:hover {
+    background-color: rgba(217, 72, 91, 0.16);
+    color: @danger;
+}

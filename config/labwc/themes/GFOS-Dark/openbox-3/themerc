@@ -1,0 +1,90 @@
+# GFOS-Dark ("Twilight") — openbox/labwc theme
+
+border.width: 1
+window.active.border.color: #464e6a
+window.inactive.border.color: #2f3548
+
+window.titlebar.padding.width: 10
+window.titlebar.padding.height: 8
+
+window.active.title.bg: flat solid
+window.active.title.bg.color: #232735
+window.inactive.title.bg: flat solid
+window.inactive.title.bg.color: #1c1f2b
+
+window.active.label.text.color: #eef0f7
+window.inactive.label.text.color: #8f97b0
+window.label.text.justify: left
+
+window.button.width: 30
+window.button.height: 26
+window.button.spacing: 4
+window.button.hover.bg.color: #ffffff1a
+window.button.hover.bg.corner-radius: 6
+
+window.active.button.unpressed.image.color: #dce0ee
+window.inactive.button.unpressed.image.color: #747c96
+window.active.button.close.hover.image.color: #e05a6d
+
+window.active.shadow.size: 54
+window.inactive.shadow.size: 30
+window.active.shadow.color: #00000066
+window.inactive.shadow.color: #00000038
+
+# Right-click & window menus
+menu.width.min: 200
+menu.width.max: 320
+menu.border.width: 1
+menu.border.color: #3a4158
+menu.items.padding.x: 12
+menu.items.padding.y: 7
+menu.items.bg.color: #222634
+menu.items.text.color: #eef0f7
+menu.items.active.bg.color: #2f3659
+menu.items.active.text.color: #eef0f7
+menu.separator.width: 1
+menu.separator.padding.width: 10
+menu.separator.padding.height: 5
+menu.separator.color: #33394e
+menu.title.bg.color: #1c1f2b
+menu.title.text.color: #9fa6be
+menu.title.text.justify: left
+
+# Alt+Tab & workspace OSD
+osd.bg.color: #1f2330f2
+osd.border.color: #3d455e
+osd.border.width: 1
+osd.label.text.color: #eef0f7
+
+osd.window-switcher.style-classic.width: 560
+osd.window-switcher.style-classic.padding: 10
+osd.window-switcher.style-classic.item.padding.x: 10
+osd.window-switcher.style-classic.item.padding.y: 8
+osd.window-switcher.style-classic.item.active.border.width: 2
+osd.window-switcher.style-classic.item.active.border.color: #8596ff
+osd.window-switcher.style-classic.item.active.bg.color: #2f3659
+osd.window-switcher.style-classic.item.icon.size: 28
+
+osd.window-switcher.style-thumbnail.padding: 12
+osd.window-switcher.style-thumbnail.item.width: 240
+osd.window-switcher.style-thumbnail.item.height: 170
+osd.window-switcher.style-thumbnail.item.padding: 8
+osd.window-switcher.style-thumbnail.item.active.border.width: 2
+osd.window-switcher.style-thumbnail.item.active.border.color: #8596ff
+osd.window-switcher.style-thumbnail.item.active.bg.color: #2f3659
+osd.window-switcher.style-thumbnail.item.icon.size: 20
+
+osd.window-switcher.preview.border.width: 2
+osd.window-switcher.preview.border.color: #8596ff
+
+# Aero Snap preview overlay
+snapping.overlay.edge.bg.enabled: yes
+snapping.overlay.edge.bg.color: #8596ff2a
+snapping.overlay.edge.border.enabled: yes
+snapping.overlay.edge.border.width: 2
+snapping.overlay.edge.border.color: #8596ffa0
+snapping.overlay.region.bg.enabled: yes
+snapping.overlay.region.bg.color: #8596ff2a
+snapping.overlay.region.border.enabled: yes
+snapping.overlay.region.border.width: 2
+snapping.overlay.region.border.color: #8596ffa0

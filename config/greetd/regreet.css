@@ -1,0 +1,26 @@
+window {
+    font-family: "Inter", "Noto Sans", sans-serif;
+}
+
+window > box {
+    padding: 32px;
+}
+
+frame.background,
+box.linked,
+entry,
+button,
+dropdown > button {
+    border-radius: 10px;
+}
+
+entry {
+    padding: 8px 12px;
+    background-color: rgba(255, 255, 255, 0.90);
+    color: #1e2230;
+}
+
+button.suggested-action {
+    background-color: #5264d8;
+    color: #ffffff;
+}

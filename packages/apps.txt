@@ -1,0 +1,30 @@
+# Everyday user-friendly applications (GUI-first, no AUR required)
+firefox
+
+# File manager, thumbnails, archives, USB/phone/Windows-share support
+thunar
+thunar-archive-plugin
+thunar-volman
+gvfs
+gvfs-mtp
+gvfs-smb
+gvfs-gphoto2
+gvfs-afc
+tumbler
+ffmpegthumbnailer
+poppler-glib
+webp-pixbuf-loader
+udiskie
+file-roller
+
+# Core utilities
+loupe
+papers
+mousepad
+gnome-calculator
+celluloid
+xfce4-taskmanager
+
+# Graphical app store (Flatpak + Flathub)
+flatpak
+gnome-software

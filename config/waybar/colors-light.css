@@ -1,0 +1,13 @@
+/* GFOS-Light ("Cloud") Waybar palette */
+@define-color bar_bg rgba(246, 247, 251, 0.90);
+@define-color bar_border rgba(196, 202, 224, 0.75);
+@define-color text_primary #1e2230;
+@define-color text_muted #5c6378;
+@define-color hover_bg rgba(30, 34, 48, 0.08);
+@define-color active_bg rgba(255, 255, 255, 0.92);
+@define-color active_border rgba(196, 202, 224, 0.9);
+@define-color accent #5264d8;
+@define-color accent_soft rgba(82, 100, 216, 0.14);
+@define-color sep_color rgba(92, 99, 120, 0.28);
+@define-color danger #d9485b;
+@define-color warning #d9822b;

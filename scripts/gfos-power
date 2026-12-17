@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Toggle the GFOS power menu (nwg-bar) cleanly.
+
+if pkill -x nwg-bar 2>/dev/null; then
+    exit 0
+fi
+
+pkill -x fuzzel 2>/dev/null || true
+exec nwg-bar -f -p center -a middle -i 44

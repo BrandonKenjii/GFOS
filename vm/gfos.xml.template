@@ -1,0 +1,34 @@
+<!-- Optional libvirt / virt-manager domain template (requires KVM + libvirt) -->
+<domain type='kvm'>
+  <name>gfos</name>
+  <memory unit='MiB'>4096</memory>
+  <vcpu placement='static'>4</vcpu>
+  <os firmware='efi'>
+    <type arch='x86_64' machine='q35'>hvm</type>
+    <boot dev='hd'/>
+    <boot dev='cdrom'/>
+  </os>
+  <features>
+    <acpi/>
+    <apic/>
+  </features>
+  <cpu mode='host-passthrough'/>
+  <clock offset='utc'/>
+  <devices>
+    <disk type='file' device='disk'>
+      <driver name='qemu' type='qcow2'/>
+      <source file='__REPO_ROOT__/vm/gfos.qcow2'/>
+      <target dev='vda' bus='virtio'/>
+    </disk>
+    <interface type='network'>
+      <source network='default'/>
+      <model type='virtio'/>
+    </interface>
+    <graphics type='spice' autoport='yes'/>
+    <video>
+      <model type='virtio' heads='1' primary='yes'/>
+    </video>
+    <input type='tablet' bus='usb'/>
+    <sound model='ich9'/>
+  </devices>
+</domain>

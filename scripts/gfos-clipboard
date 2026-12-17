@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Clipboard history picker (Win + V)
+if pkill -x fuzzel 2>/dev/null; then
+    exit 0
+fi
+
+SELECTED="$(cliphist list | fuzzel --dmenu --placeholder="Clipboard history…" --width=54 --lines=10 || true)"
+[ -z "$SELECTED" ] && exit 0
+
+printf '%s\n' "$SELECTED" | cliphist decode | wl-copy

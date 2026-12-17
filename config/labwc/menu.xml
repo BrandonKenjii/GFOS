@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openbox_menu>
+  <menu id="root-menu" label="Desktop">
+    <item label="Open Files">
+      <action name="Execute" command="thunar" />
+    </item>
+    <item label="Open Browser">
+      <action name="Execute" command="firefox" />
+    </item>
+    <item label="All Apps">
+      <action name="Execute" command="nwg-drawer -ovl -is 56 -c 6" />
+    </item>
+    <separator />
+    <item label="Display Settings">
+      <action name="Execute" command="nwg-displays" />
+    </item>
+    <item label="Change Wallpaper">
+      <action name="Execute" command="gfos-wallpaper" />
+    </item>
+    <item label="Switch Light / Dark">
+      <action name="Execute" command="gfos-theme toggle" />
+    </item>
+    <item label="Settings">
+      <action name="Execute" command="gfos-settings" />
+    </item>
+    <separator />
+    <item label="Take Screenshot">
+      <action name="Execute" command="gfos-screenshot region" />
+    </item>
+    <item label="Lock Screen">
+      <action name="Execute" command="gfos-lock" />
+    </item>
+    <item label="Shut Down / Restart…">
+      <action name="Execute" command="gfos-power" />
+    </item>
+  </menu>
+
+  <menu id="client-menu" label="Window">
+    <item label="Minimize">
+      <action name="Iconify" />
+    </item>
+    <item label="Maximize / Restore">
+      <action name="ToggleMaximize" />
+    </item>
+    <separator />
+    <item label="Snap Left">
+      <action name="SnapToEdge" direction="left" />
+    </item>
+    <item label="Snap Right">
+      <action name="SnapToEdge" direction="right" />
+    </item>
+    <item label="Keep on Top">
+      <action name="ToggleAlwaysOnTop" />
+    </item>
+    <separator />
+    <item label="Close">
+      <action name="Close" />
+    </item>
+  </menu>
+</openbox_menu>

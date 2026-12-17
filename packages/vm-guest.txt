@@ -1,0 +1,4 @@
+# Optional packages installed inside a QEMU/KVM test VM (--vm)
+qemu-guest-agent
+spice-vdagent
+mesa

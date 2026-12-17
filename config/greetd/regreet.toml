@@ -1,0 +1,27 @@
+skip_selection = false
+
+[background]
+path = "/usr/share/backgrounds/gfos/gfos-light.png"
+fit = "Cover"
+
+[GTK]
+application_prefer_dark_theme = false
+theme_name = "adw-gtk3"
+icon_theme_name = "Papirus-Light"
+cursor_theme_name = "capitaine-cursors-light"
+cursor_blink = true
+font_name = "Inter 12"
+
+[commands]
+reboot = ["systemctl", "reboot"]
+poweroff = ["systemctl", "poweroff"]
+
+[appearance]
+greeting_msg = "Welcome back!"
+
+[widget.clock]
+format = "%-I:%M %p%n%A, %B %-d"
+resolution = "1s"
+justification = "center"
+halign = "center"
+valign = "top"

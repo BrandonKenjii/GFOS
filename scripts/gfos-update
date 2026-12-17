@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Guided, friendly update runner for GFOS (system packages + Flatpak apps).
+
+echo "========================================"
+echo "  GFOS Software Updates"
+echo "========================================"
+echo
+echo "Checking for system updates (enter your password if asked)..."
+echo
+sudo pacman -Syu
+
+if command -v flatpak >/dev/null 2>&1; then
+    echo
+    echo "Checking for app store (Flatpak) updates..."
+    flatpak update -y || true
+fi
+
+echo
+echo "All done! You can safely close this window."
+read -r -p "Press Enter to close..."

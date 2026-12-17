@@ -1,0 +1,29 @@
+@import "colors.css";
+
+window#osd {
+    border-radius: 14px;
+    border: 1px solid @osd_border;
+    background: @osd_bg;
+}
+
+window#osd #container {
+    margin: 14px 18px;
+}
+
+window#osd image,
+window#osd label {
+    color: @osd_text;
+    font-family: "Inter", "Noto Sans", sans-serif;
+}
+
+window#osd progressbar trough {
+    min-height: 6px;
+    border-radius: 99px;
+    background: @osd_track;
+}
+
+window#osd progressbar progress {
+    min-height: 6px;
+    border-radius: 99px;
+    background: @osd_accent;
+}

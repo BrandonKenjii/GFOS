@@ -1,0 +1,15 @@
+# VM images, ISOs, and per-machine UEFI variable stores
+vm/*.iso
+vm/*.qcow2
+vm/*.raw
+vm/*.img
+vm/*.fd
+vm/*.xml
+vm/sha256sums.txt
+vm/*.log
+
+# Local OS / editor clutter
+.DS_Store
+*.swp
+*.bak
+__pycache__/

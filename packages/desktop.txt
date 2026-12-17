@@ -1,0 +1,81 @@
+# Window manager (stacking / non-tiling Wayland compositor)
+labwc
+xorg-xwayland
+
+# Taskbar, Start menu, Quick Settings, Power menu, OSD
+waybar
+fuzzel
+nwg-bar
+nwg-drawer
+swaync
+swayosd
+
+# Wallpaper, lock screen, idle, display, night light
+swaybg
+swayidle
+gtklock
+wlopm
+wlsunset
+nwg-displays
+nwg-look
+
+# Login manager (Wayland)
+greetd
+greetd-regreet
+cage
+
+# Portals, polkit, desktop integration, GTK/Qt settings
+xdg-desktop-portal
+xdg-desktop-portal-gtk
+xdg-desktop-portal-wlr
+xdg-user-dirs
+xdg-utils
+polkit-gnome
+dconf
+gsettings-desktop-schemas
+zenity
+
+# Audio
+pipewire
+pipewire-alsa
+pipewire-pulse
+pipewire-jack
+wireplumber
+sof-firmware
+libpulse
+pavucontrol
+playerctl
+
+# Networking, Bluetooth, power, brightness
+networkmanager
+network-manager-applet
+nm-connection-editor
+bluez
+bluez-utils
+blueman
+brightnessctl
+power-profiles-daemon
+upower
+libnotify
+
+# Screenshots & clipboard history
+grim
+slurp
+satty
+wl-clipboard
+cliphist
+
+# Theme, icons, cursors, fonts
+adw-gtk-theme
+papirus-icon-theme
+capitaine-cursors
+qt6ct
+inter-font
+noto-fonts
+noto-fonts-cjk
+noto-fonts-emoji
+ttf-nerd-fonts-symbols
+ttf-jetbrains-mono-nerd
+
+# Maintenance terminal
+foot

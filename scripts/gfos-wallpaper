@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Pick a custom desktop & lock-screen wallpaper using a native file chooser.
+# Pass --reset to return to the built-in GFOS theme wallpaper.
+
+STATE_DIR="$HOME/.local/share/gfos"
+CURRENT_WALL="$STATE_DIR/current-wallpaper"
+CUSTOM_WALL="$STATE_DIR/custom-wallpaper"
+
+mkdir -p "$STATE_DIR" "$HOME/.config/gtklock"
+
+if [ "${1:-}" = "--reset" ]; then
+    rm -f "$CUSTOM_WALL"
+    MODE="$(gfos-theme status)"
+    ln -sfn "$STATE_DIR/wallpapers/gfos-${MODE}.png" "$CURRENT_WALL"
+    ln -sfn "$CURRENT_WALL" "$HOME/.config/gtklock/wallpaper"
+    pkill -x swaybg >/dev/null 2>&1 || true
+    nohup swaybg -i "$CURRENT_WALL" -m fill >/dev/null 2>&1 &
+    notify-send -a "GFOS" -i "preferences-desktop-wallpaper" "Wallpaper reset" "Restored default GFOS wallpaper" || true
+    exit 0
+fi
+
+START_DIR="${XDG_PICTURES_DIR:-$HOME/Pictures}/"
+[ -d "$START_DIR" ] || START_DIR="$HOME/"
+
+FILE="$(zenity --file-selection \
+    --title="Choose a Wallpaper" \
+    --filename="$START_DIR" \
+    --file-filter="Images | *.png *.jpg *.jpeg *.webp *.bmp" \
+    2>/dev/null || true)"
+
+[ -z "$FILE" ] && exit 0
+[ -f "$FILE" ] || exit 1
+
+ln -sfn "$FILE" "$CUSTOM_WALL"
+ln -sfn "$CUSTOM_WALL" "$CURRENT_WALL"
+ln -sfn "$CURRENT_WALL" "$HOME/.config/gtklock/wallpaper"
+
+pkill -x swaybg >/dev/null 2>&1 || true
+nohup swaybg -i "$CURRENT_WALL" -m fill >/dev/null 2>&1 &
+notify-send -a "GFOS" -i "preferences-desktop-wallpaper" "Wallpaper updated" "$(basename "$FILE")" || true

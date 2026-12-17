@@ -1,0 +1,7 @@
+@define-color backdrop rgba(8, 10, 16, 0.55);
+@define-color panel_bg rgba(29, 33, 46, 0.96);
+@define-color panel_border #3e4661;
+@define-color btn_bg #252a3a;
+@define-color btn_hover #2f3659;
+@define-color btn_border #3c435c;
+@define-color text_primary #eef0f7;

@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# GFOS session autostart (executed by labwc)
+
+export PATH="$HOME/.local/bin:$PATH"
+
+# Share Wayland session variables with systemd user services and xdg-desktop-portal
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=labwc:wlroots XDG_SESSION_TYPE=wayland >/dev/null 2>&1 || true
+systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE >/dev/null 2>&1 || true
+
+# Ensure standard user folders exist (Documents, Downloads, Pictures, etc.)
+xdg-user-dirs-update >/dev/null 2>&1 &
+
+# Restart portals so file pickers and screen sharing pick up the active Wayland display
+systemctl --user restart xdg-desktop-portal-wlr xdg-desktop-portal-gtk xdg-desktop-portal >/dev/null 2>&1 &
+
+# Apply wallpaper (custom choice or current theme default)
+WALLPAPER="$HOME/.local/share/gfos/current-wallpaper"
+if [ -f "$WALLPAPER" ] || [ -L "$WALLPAPER" ]; then
+    swaybg -i "$WALLPAPER" -m fill >/dev/null 2>&1 &
+else
+    swaybg -c "#e9ecf6" >/dev/null 2>&1 &
+fi
+
+# GUI password prompt agent (for mounting drives, network changes, etc.)
+/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 >/dev/null 2>&1 &
+
+# Taskbar, Quick Settings / notifications, and volume/brightness OSD
+waybar >/dev/null 2>&1 &
+swaync >/dev/null 2>&1 &
+swayosd-server >/dev/null 2>&1 &
+
+# System tray helpers & USB auto-mount
+nm-applet --indicator >/dev/null 2>&1 &
+blueman-applet >/dev/null 2>&1 &
+udiskie --tray --smart-tray >/dev/null 2>&1 &
+
+# Clipboard history (Win+V)
+wl-paste --type text --watch cliphist store >/dev/null 2>&1 &
+wl-paste --type image --watch cliphist store >/dev/null 2>&1 &
+
+# Idle lock (5 min), screen off (10 min), lock before sleep
+swayidle -w \
+    timeout 300 'gfos-lock' \
+    timeout 600 'wlopm --off \*' resume 'wlopm --on \*' \
+    before-sleep 'gfos-lock' >/dev/null 2>&1 &

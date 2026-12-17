@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Toggle the Start menu / app launcher (fuzzel) cleanly.
+
+if pkill -x fuzzel 2>/dev/null; then
+    exit 0
+fi
+
+pkill -x nwg-drawer 2>/dev/null || true
+exec fuzzel

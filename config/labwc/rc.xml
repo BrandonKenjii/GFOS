@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<labwc_config>
+  <!-- GFOS labwc configuration: Windows 11-friendly stacking window manager -->
+
+  <core>
+    <decoration>server</decoration>
+    <gap>0</gap>
+    <adaptiveSync>no</adaptiveSync>
+    <allowTearing>no</allowTearing>
+    <autoEnableOutputs>yes</autoEnableOutputs>
+    <xwaylandPersistence>no</xwaylandPersistence>
+    <primarySelection>yes</primarySelection>
+  </core>
+
+  <placement>
+    <policy>cascade</policy>
+    <cascadeOffset x="32" y="32" />
+  </placement>
+
+  <theme>
+    <!-- ~/.local/share/themes/GFOS is symlinked to GFOS-Light or GFOS-Dark by gfos-theme -->
+    <name>GFOS</name>
+    <icon>Papirus</icon>
+    <titlebar>
+      <layout>icon:iconify,max,close</layout>
+      <showTitle>yes</showTitle>
+    </titlebar>
+    <cornerRadius>10</cornerRadius>
+    <keepBorder>yes</keepBorder>
+    <maximizedDecoration>titlebar</maximizedDecoration>
+    <dropShadows>yes</dropShadows>
+    <dropShadowsOnTiled>no</dropShadowsOnTiled>
+    <font place="ActiveWindow">
+      <name>Inter</name>
+      <size>10</size>
+      <weight>medium</weight>
+    </font>
+    <font place="InactiveWindow">
+      <name>Inter</name>
+      <size>10</size>
+      <weight>normal</weight>
+    </font>
+    <font place="MenuHeader">
+      <name>Inter</name>
+      <size>10</size>
+      <weight>semibold</weight>
+    </font>
+    <font place="MenuItem">
+      <name>Inter</name>
+      <size>10</size>
+      <weight>normal</weight>
+    </font>
+    <font place="OnScreenDisplay">
+      <name>Inter</name>
+      <size>10</size>
+      <weight>medium</weight>
+    </font>
+  </theme>
+
+  <!-- Alt+Tab thumbnail preview switcher (Windows 11 style) -->
+  <windowSwitcher preview="yes" outlines="yes" unshade="yes">
+    <osd show="yes" style="thumbnail" output="cursor" thumbnailLabelFormat="%T" />
+    <fields>
+      <field content="icon" width="8%" />
+      <field content="desktop_entry_name" width="28%" />
+      <field content="title" width="64%" />
+    </fields>
+  </windowSwitcher>
+
+  <resistance>
+    <screenEdgeStrength>16</screenEdgeStrength>
+    <windowEdgeStrength>16</windowEdgeStrength>
+    <unSnapThreshold>20</unSnapThreshold>
+    <unMaximizeThreshold>40</unMaximizeThreshold>
+  </resistance>
+
+  <resize>
+    <popupShow>Never</popupShow>
+    <drawContents>yes</drawContents>
+    <minimumArea>8</minimumArea>
+  </resize>
+
+  <!-- Click-to-focus, just like Windows -->
+  <focus>
+    <followMouse>no</followMouse>
+    <raiseOnFocus>no</raiseOnFocus>
+  </focus>
+
+  <!-- Aero Snap: drag to top to maximize, sides/corners to snap with translucent preview -->
+  <snapping>
+    <range inner="10" outer="10" />
+    <cornerRange>48</cornerRange>
+    <overlay enabled="yes">
+      <delay inner="150" outer="150" />
+      <placement>below</placement>
+    </overlay>
+    <topMaximize>yes</topMaximize>
+    <notifyClient>always</notifyClient>
+  </snapping>
+
+  <!-- Virtual desktops exist (Win+Ctrl+Left/Right) but stay out of the way -->
+  <desktops number="4" popupTime="500" prefix="Desktop " />
+
+  <keyboard>
+    <numlock>on</numlock>
+    <layoutScope>global</layoutScope>
+    <repeatRate>30</repeatRate>
+    <repeatDelay>400</repeatDelay>
+
+    <!-- Start menu (tap Windows key without holding another key) -->
+    <keybind key="Super_L" onRelease="yes">
+      <action name="Execute" command="gfos-launcher" />
+    </keybind>
+    <keybind key="W-s">
+      <action name="Execute" command="gfos-launcher" />
+    </keybind>
+
+    <!-- Windows 11 everyday shortcuts -->
+    <keybind key="W-e">
+      <action name="Execute" command="thunar" />
+    </keybind>
+    <keybind key="W-d">
+      <action name="ToggleShowDesktop" />
+    </keybind>
+    <keybind key="W-l">
+      <action name="Execute" command="gfos-lock" />
+    </keybind>
+    <keybind key="W-i">
+      <action name="Execute" command="gfos-settings" />
+    </keybind>
+    <keybind key="W-a">
+      <action name="Execute" command="swaync-client -t -sw" />
+    </keybind>
+    <keybind key="W-n">
+      <action name="Execute" command="swaync-client -t -sw" />
+    </keybind>
+    <keybind key="W-v">
+      <action name="Execute" command="gfos-clipboard" />
+    </keybind>
+
+    <!-- Screenshots (Snipping Tool) -->
+    <keybind key="W-S-s">
+      <action name="Execute" command="gfos-screenshot region" />
+    </keybind>
+    <keybind key="Print">
+      <action name="Execute" command="gfos-screenshot full" />
+    </keybind>
+
+    <!-- Window management -->
+    <keybind key="A-Tab">
+      <action name="NextWindow" />
+    </keybind>
+    <keybind key="A-S-Tab">
+      <action name="PreviousWindow" />
+    </keybind>
+    <keybind key="W-Tab">
+      <action name="NextWindow" />
+    </keybind>
+    <keybind key="A-F4">
+      <action name="Close" />
+    </keybind>
+    <keybind key="A-Space">
+      <action name="ShowMenu" menu="client-menu" atCursor="no" />
+    </keybind>
+    <keybind key="W-Left">
+      <action name="SnapToEdge" direction="left" combine="yes" />
+    </keybind>
+    <keybind key="W-Right">
+      <action name="SnapToEdge" direction="right" combine="yes" />
+    </keybind>
+    <keybind key="W-Up">
+      <action name="ToggleMaximize" />
+    </keybind>
+    <keybind key="W-Down">
+      <action name="UnMaximize" />
+    </keybind>
+    <keybind key="W-m">
+      <action name="Iconify" />
+    </keybind>
+
+    <!-- Virtual desktops (Win+Ctrl+Left/Right) -->
+    <keybind key="C-W-Left">
+      <action name="GoToDesktop" to="left" wrap="no" />
+    </keybind>
+    <keybind key="C-W-Right">
+      <action name="GoToDesktop" to="right" wrap="no" />
+    </keybind>
+
+    <!-- System -->
+    <keybind key="C-A-Delete">
+      <action name="Execute" command="gfos-power" />
+    </keybind>
+    <keybind key="C-S-Escape">
+      <action name="Execute" command="xfce4-taskmanager" />
+    </keybind>
+    <!-- Maintenance terminal (kept discreet) -->
+    <keybind key="W-t">
+      <action name="Execute" command="foot" />
+    </keybind>
+
+    <!-- Audio, brightness, media, Caps Lock OSD -->
+    <keybind key="XF86AudioRaiseVolume" allowWhenLocked="yes">
+      <action name="Execute" command="swayosd-client --output-volume raise" />
+    </keybind>
+    <keybind key="XF86AudioLowerVolume" allowWhenLocked="yes">
+      <action name="Execute" command="swayosd-client --output-volume lower" />
+    </keybind>
+    <keybind key="XF86AudioMute" allowWhenLocked="yes">
+      <action name="Execute" command="swayosd-client --output-volume mute-toggle" />
+    </keybind>
+    <keybind key="XF86AudioMicMute" allowWhenLocked="yes">
+      <action name="Execute" command="swayosd-client --input-volume mute-toggle" />
+    </keybind>
+    <keybind key="XF86MonBrightnessUp" allowWhenLocked="yes">
+      <action name="Execute" command="swayosd-client --brightness raise" />
+    </keybind>
+    <keybind key="XF86MonBrightnessDown" allowWhenLocked="yes">
+      <action name="Execute" command="swayosd-client --brightness lower" />
+    </keybind>
+    <keybind key="XF86AudioPlay" allowWhenLocked="yes">
+      <action name="Execute" command="playerctl play-pause" />
+    </keybind>
+    <keybind key="XF86AudioNext" allowWhenLocked="yes">
+      <action name="Execute" command="playerctl next" />
+    </keybind>
+    <keybind key="XF86AudioPrev" allowWhenLocked="yes">
+      <action name="Execute" command="playerctl previous" />
+    </keybind>
+    <keybind key="Caps_Lock" onRelease="yes" allowWhenLocked="yes">
+      <action name="Execute" command="swayosd-client --caps-lock" />
+    </keybind>
+  </keyboard>
+
+  <!--
+    Explicit mouse bindings (no <default />) to avoid surprising Windows users:
+    - No scroll-on-titlebar shading (windows never accidentally collapse)
+    - No left-click-on-desktop menu (only right-click)
+    - No scroll-on-desktop workspace switching
+  -->
+  <mouse>
+    <doubleClickTime>500</doubleClickTime>
+
+    <context name="Frame">
+      <mousebind button="W-Left" action="Press">
+        <action name="Focus" />
+        <action name="Raise" />
+      </mousebind>
+      <mousebind button="W-Left" action="Drag">
+        <action name="Move" />
+      </mousebind>
+      <mousebind button="W-Right" action="Press">
+        <action name="Focus" />
+        <action name="Raise" />
+      </mousebind>
+      <mousebind button="W-Right" action="Drag">
+        <action name="Resize" />
+      </mousebind>
+    </context>
+
+    <context name="Border">
+      <mousebind button="Left" action="Press">
+        <action name="Focus" />
+        <action name="Raise" />
+      </mousebind>
+      <mousebind button="Left" action="Drag">
+        <action name="Resize" />
+      </mousebind>
+    </context>
+
+    <context name="TitleBar">
+      <mousebind button="Left" action="Press">
+        <action name="Focus" />
+        <action name="Raise" />
+      </mousebind>
+      <mousebind button="Right" action="Click">
+        <action name="Focus" />
+        <action name="Raise" />
+        <action name="ShowMenu" menu="client-menu" />
+      </mousebind>
+    </context>
+
+    <context name="Title">
+      <mousebind button="Left" action="Drag">
+        <action name="Move" />
+      </mousebind>
+      <mousebind button="Left" action="DoubleClick">
+        <action name="ToggleMaximize" />
+      </mousebind>
+      <mousebind button="Right" action="Click">
+        <action name="ShowMenu" menu="client-menu" />
+      </mousebind>
+    </context>
+
+    <context name="Icon">
+      <mousebind button="Left" action="Click">
+        <action name="ShowMenu" menu="client-menu" atCursor="no" />
+      </mousebind>
+      <mousebind button="Left" action="DoubleClick">
+        <action name="Close" />
+      </mousebind>
+    </context>
+
+    <context name="Iconify">
+      <mousebind button="Left" action="Click">
+        <action name="Iconify" />
+      </mousebind>
+    </context>
+
+    <context name="Maximize">
+      <mousebind button="Left" action="Click">
+        <action name="ToggleMaximize" />
+      </mousebind>
+    </context>
+
+    <context name="Close">
+      <mousebind button="Left" action="Click">
+        <action name="Close" />
+      </mousebind>
+    </context>
+
+    <context name="Client">
+      <mousebind button="Left" action="Press">
+        <action name="Focus" />
+        <action name="Raise" />
+      </mousebind>
+      <mousebind button="Middle" action="Press">
+        <action name="Focus" />
+        <action name="Raise" />
+      </mousebind>
+      <mousebind button="Right" action="Press">
+        <action name="Focus" />
+        <action name="Raise" />
+      </mousebind>
+    </context>
+
+    <context name="Root">
+      <mousebind button="Right" action="Press">
+        <action name="ShowMenu" menu="root-menu" />
+      </mousebind>
+    </context>
+  </mouse>
+
+  <!-- Touchpad gets tap-to-click & natural scroll; external mice keep normal scroll -->
+  <libinput>
+    <device category="default">
+      <naturalScroll>no</naturalScroll>
+    </device>
+    <device category="touchpad">
+      <naturalScroll>yes</naturalScroll>
+      <tap>yes</tap>
+      <tapAndDrag>yes</tapAndDrag>
+      <disableWhileTyping>yes</disableWhileTyping>
+      <middleEmulation>yes</middleEmulation>
+    </device>
+  </libinput>
+
+  <windowRules>
+    <!-- Dialogs and small utilities open centered -->
+    <windowRule identifier="zenity">
+      <action name="MoveToCursor" />
+    </windowRule>
+    <windowRule identifier="org.pulseaudio.pavucontrol">
+      <action name="ResizeTo" width="760" height="520" />
+    </windowRule>
+  </windowRules>
+</labwc_config>

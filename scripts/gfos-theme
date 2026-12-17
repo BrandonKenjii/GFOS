@@ -1,0 +1,129 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Switch GFOS between light ("Cloud") and dark ("Twilight") themes.
+# Usage: gfos-theme [light|dark|toggle|status]
+
+STATE_DIR="$HOME/.local/share/gfos"
+STATE_FILE="$STATE_DIR/theme"
+WALL_DIR="$STATE_DIR/wallpapers"
+CURRENT_WALL="$STATE_DIR/current-wallpaper"
+CUSTOM_WALL="$STATE_DIR/custom-wallpaper"
+
+mkdir -p "$STATE_DIR"
+
+current_mode() {
+    if [ -f "$STATE_FILE" ]; then
+        cat "$STATE_FILE"
+    else
+        echo "light"
+    fi
+}
+
+ACTION="${1:-toggle}"
+case "$ACTION" in
+    status)
+        current_mode
+        exit 0
+        ;;
+    light|dark)
+        MODE="$ACTION"
+        ;;
+    toggle)
+        if [ "$(current_mode)" = "dark" ]; then
+            MODE="light"
+        else
+            MODE="dark"
+        fi
+        ;;
+    *)
+        echo "Usage: gfos-theme [light|dark|toggle|status]" >&2
+        exit 1
+        ;;
+esac
+
+if [ "$MODE" = "dark" ]; then
+    LABWC_THEME="GFOS-Dark"
+    GTK_THEME="adw-gtk3-dark"
+    ICON_THEME="Papirus-Dark"
+    COLOR_SCHEME="prefer-dark"
+    LABEL="Dark (Twilight)"
+else
+    LABWC_THEME="GFOS-Light"
+    GTK_THEME="adw-gtk3"
+    ICON_THEME="Papirus-Light"
+    COLOR_SCHEME="prefer-light"
+    LABEL="Light (Cloud)"
+fi
+
+echo "$MODE" > "$STATE_FILE"
+
+# labwc titlebars, menus, OSD
+mkdir -p "$HOME/.local/share/themes" "$HOME/.config/labwc"
+if [ -d "$HOME/.local/share/themes/$LABWC_THEME" ]; then
+    ln -sfn "$HOME/.local/share/themes/$LABWC_THEME" "$HOME/.local/share/themes/GFOS"
+    ln -sfn "$HOME/.local/share/themes/$LABWC_THEME/openbox-3/themerc" "$HOME/.config/labwc/themerc-override"
+fi
+
+# Component palettes
+link_if_exists() {
+    local src="$1" dst="$2"
+    if [ -e "$src" ]; then
+        mkdir -p "$(dirname "$dst")"
+        ln -sfn "$src" "$dst"
+    fi
+}
+
+link_if_exists "$HOME/.config/waybar/colors-${MODE}.css" "$HOME/.config/waybar/colors.css"
+link_if_exists "$HOME/.config/fuzzel/fuzzel-${MODE}.ini" "$HOME/.config/fuzzel/fuzzel.ini"
+link_if_exists "$HOME/.config/swaync/colors-${MODE}.css" "$HOME/.config/swaync/colors.css"
+link_if_exists "$HOME/.config/nwg-bar/colors-${MODE}.css" "$HOME/.config/nwg-bar/colors.css"
+link_if_exists "$HOME/.config/gtklock/colors-${MODE}.css" "$HOME/.config/gtklock/colors.css"
+link_if_exists "$HOME/.config/swayosd/colors-${MODE}.css" "$HOME/.config/swayosd/colors.css"
+link_if_exists "$HOME/.config/gtk-3.0/settings-${MODE}.ini" "$HOME/.config/gtk-3.0/settings.ini"
+link_if_exists "$HOME/.config/gtk-4.0/settings-${MODE}.ini" "$HOME/.config/gtk-4.0/settings.ini"
+
+# Update GTK/libadwaita live setting if running inside a graphical session
+if command -v gsettings >/dev/null 2>&1 && [ -n "${DBUS_SESSION_BUS_ADDRESS:-}" ]; then
+    gsettings set org.gnome.desktop.interface color-scheme "$COLOR_SCHEME" >/dev/null 2>&1 || true
+    gsettings set org.gnome.desktop.interface gtk-theme "$GTK_THEME" >/dev/null 2>&1 || true
+    gsettings set org.gnome.desktop.interface icon-theme "$ICON_THEME" >/dev/null 2>&1 || true
+fi
+
+# Keep user's custom wallpaper if they picked one; otherwise switch default wallpaper
+WALL_CHANGED=0
+if [ ! -e "$CUSTOM_WALL" ] && [ -f "$WALL_DIR/gfos-${MODE}.png" ]; then
+    ln -sfn "$WALL_DIR/gfos-${MODE}.png" "$CURRENT_WALL"
+    WALL_CHANGED=1
+elif [ -e "$CUSTOM_WALL" ]; then
+    ln -sfn "$CUSTOM_WALL" "$CURRENT_WALL"
+fi
+
+if [ -e "$CURRENT_WALL" ]; then
+    mkdir -p "$HOME/.config/gtklock"
+    ln -sfn "$CURRENT_WALL" "$HOME/.config/gtklock/wallpaper"
+fi
+
+# Reload running session components
+if [ -n "${WAYLAND_DISPLAY:-}" ]; then
+    if pgrep -x labwc >/dev/null 2>&1; then
+        labwc --reconfigure >/dev/null 2>&1 || true
+    fi
+    if pgrep -x waybar >/dev/null 2>&1; then
+        pkill -SIGUSR2 -x waybar >/dev/null 2>&1 || true
+    fi
+    if pgrep -x swaync >/dev/null 2>&1; then
+        swaync-client -rs >/dev/null 2>&1 || true
+    fi
+    if pgrep -x swayosd-server >/dev/null 2>&1; then
+        pkill -x swayosd-server >/dev/null 2>&1 || true
+        nohup swayosd-server >/dev/null 2>&1 &
+    fi
+    if [ "$WALL_CHANGED" -eq 1 ] && [ -e "$CURRENT_WALL" ]; then
+        pkill -x swaybg >/dev/null 2>&1 || true
+        nohup swaybg -i "$CURRENT_WALL" -m fill >/dev/null 2>&1 &
+    fi
+    if command -v notify-send >/dev/null 2>&1; then
+        notify-send -a "GFOS" -i "preferences-desktop-theme" "Appearance updated" "Switched to ${LABEL}" || true
+    fi
+fi

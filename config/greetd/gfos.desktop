@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=GFOS
+Comment=GFOS desktop (labwc)
+Exec=labwc
+Type=Application
+DesktopNames=labwc;wlroots

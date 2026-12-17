@@ -1,0 +1,27 @@
+[
+  {
+    "label": "Lock",
+    "exec": "gfos-lock",
+    "icon": "system-lock-screen"
+  },
+  {
+    "label": "Sleep",
+    "exec": "systemctl suspend",
+    "icon": "system-suspend"
+  },
+  {
+    "label": "Restart",
+    "exec": "systemctl reboot",
+    "icon": "system-reboot"
+  },
+  {
+    "label": "Shut Down",
+    "exec": "systemctl poweroff",
+    "icon": "system-shutdown"
+  },
+  {
+    "label": "Sign Out",
+    "exec": "labwc --exit",
+    "icon": "system-log-out"
+  }
+]

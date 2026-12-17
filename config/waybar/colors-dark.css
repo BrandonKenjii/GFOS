@@ -1,0 +1,13 @@
+/* GFOS-Dark ("Twilight") Waybar palette */
+@define-color bar_bg rgba(26, 29, 39, 0.92);
+@define-color bar_border rgba(66, 74, 102, 0.75);
+@define-color text_primary #eef0f7;
+@define-color text_muted #9fa6be;
+@define-color hover_bg rgba(238, 240, 247, 0.10);
+@define-color active_bg rgba(238, 240, 247, 0.14);
+@define-color active_border rgba(100, 112, 152, 0.55);
+@define-color accent #8596ff;
+@define-color accent_soft rgba(133, 150, 255, 0.20);
+@define-color sep_color rgba(159, 166, 190, 0.28);
+@define-color danger #e05a6d;
+@define-color warning #f0a34a;

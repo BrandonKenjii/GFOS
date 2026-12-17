@@ -1,0 +1,41 @@
+@import "colors.css";
+
+window {
+    background-color: @backdrop;
+    font-family: "Inter", "Noto Sans", sans-serif;
+}
+
+#outer-box {
+    margin: 0;
+}
+
+#inner-box {
+    background-color: @panel_bg;
+    border: 1px solid @panel_border;
+    border-radius: 18px;
+    padding: 18px;
+}
+
+button {
+    background-color: @btn_bg;
+    border: 1px solid @btn_border;
+    border-radius: 14px;
+    color: @text_primary;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 16px 20px;
+    margin: 8px;
+    min-width: 96px;
+    box-shadow: none;
+    background-image: none;
+    transition: background-color 140ms ease;
+}
+
+button:hover,
+button:focus {
+    background-color: @btn_hover;
+}
+
+image {
+    margin-bottom: 8px;
+}

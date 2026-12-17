@@ -1,0 +1,12 @@
+/* GFOS-Light ("Cloud") SwayNC palette */
+:root {
+  --cc-bg: rgba(246, 247, 251, 0.94);
+  --card-bg: #ffffff;
+  --card-hover: #eaedf5;
+  --card-border: #d4d9e7;
+  --text-color: #1e2230;
+  --text-muted: #5c6378;
+  --accent: #5264d8;
+  --accent-text: #ffffff;
+  --accent-soft: #e6e9fb;
+}

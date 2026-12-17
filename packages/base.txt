@@ -1,0 +1,14 @@
+# Barebones Arch Linux base system (used by install/base-install.sh)
+base
+linux
+linux-firmware
+intel-ucode
+amd-ucode
+archlinux-keyring
+networkmanager
+systemd-resolvconf
+zram-generator
+sudo
+openssh
+git
+nano

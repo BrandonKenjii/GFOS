@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Friendly, native GUI Settings hub for GFOS (Win + I)
+
+choice="$(zenity --list \
+    --title="Settings" \
+    --text="Choose a category:" \
+    --width=460 \
+    --height=520 \
+    --hide-header \
+    --column="Setting" \
+    "Wi-Fi & Network" \
+    "Bluetooth Devices" \
+    "Sound & Microphone" \
+    "Displays & Resolution" \
+    "Switch Light / Dark Theme" \
+    "Change Wallpaper" \
+    "Appearance & Icons" \
+    "Install or Remove Apps" \
+    "Check for Updates" \
+    "Task Manager" \
+    "Keyboard Shortcuts & Help" \
+    2>/dev/null || true)"
+
+[ -z "$choice" ] && exit 0
+
+case "$choice" in
+    "Wi-Fi & Network")
+        exec nm-connection-editor
+        ;;
+    "Bluetooth Devices")
+        exec blueman-manager
+        ;;
+    "Sound & Microphone")
+        exec pavucontrol
+        ;;
+    "Displays & Resolution")
+        exec nwg-displays
+        ;;
+    "Switch Light / Dark Theme")
+        exec gfos-theme toggle
+        ;;
+    "Change Wallpaper")
+        exec gfos-wallpaper
+        ;;
+    "Appearance & Icons")
+        exec nwg-look
+        ;;
+    "Install or Remove Apps")
+        exec gnome-software
+        ;;
+    "Check for Updates")
+        exec foot -T "GFOS Updates" -e gfos-update
+        ;;
+    "Task Manager")
+        exec xfce4-taskmanager
+        ;;
+    "Keyboard Shortcuts & Help")
+        zenity --info \
+            --title="GFOS Shortcuts" \
+            --width=440 \
+            --text="$(cat <<'EOF'
+<b>Everyday Shortcuts</b>
+
+<b>Windows key</b>  —  Open Start &amp; search apps
+<b>Win + E</b>  —  Open Files
+<b>Win + D</b>  —  Show / hide desktop
+<b>Win + L</b>  —  Lock screen
+<b>Win + I</b>  —  Open Settings
+<b>Win + N</b>  —  Quick Settings &amp; Notifications
+<b>Win + V</b>  —  Clipboard history
+<b>Win + Shift + S</b>  —  Snipping Tool (select area)
+<b>Print Screen</b>  —  Full-screen screenshot
+
+<b>Windows &amp; Snapping</b>
+
+<b>Alt + Tab</b>  —  Switch open apps
+<b>Alt + F4</b>  —  Close current window
+<b>Win + Left / Right</b>  —  Snap window to half
+<b>Win + Up / Down</b>  —  Maximize / restore
+<b>Drag to top edge</b>  —  Maximize window
+<b>Ctrl + Shift + Esc</b>  —  Task Manager
+<b>Ctrl + Alt + Del</b>  —  Power menu
+EOF
+)" 2>/dev/null || true
+        ;;
+esac

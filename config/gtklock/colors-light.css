@@ -1,0 +1,7 @@
+@define-color card_bg rgba(248, 249, 252, 0.86);
+@define-color card_border rgba(196, 202, 224, 0.9);
+@define-color text_primary #1e2230;
+@define-color text_muted #4c5368;
+@define-color entry_bg #ffffff;
+@define-color accent #5264d8;
+@define-color error #d9485b;

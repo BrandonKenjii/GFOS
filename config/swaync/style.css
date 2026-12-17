@@ -1,0 +1,179 @@
+@import "colors.css";
+
+* {
+  font-family: "Inter", "Symbols Nerd Font", "Noto Sans", sans-serif;
+  color: var(--text-color);
+  box-shadow: none;
+}
+
+notificationwindow,
+blankwindow {
+  background: transparent;
+}
+
+.control-center {
+  background: var(--cc-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.widget-buttons-grid {
+  background: transparent;
+  padding: 2px;
+  margin-bottom: 10px;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 12px 6px;
+  margin: 4px;
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button:hover {
+  background: var(--card-hover);
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked,
+.widget-buttons-grid > flowbox > flowboxchild > button.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked label,
+.widget-buttons-grid > flowbox > flowboxchild > button.active label {
+  color: var(--accent-text);
+}
+
+.widget-volume,
+.widget-backlight {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin: 6px 4px;
+  font-size: 14px;
+}
+
+.widget-volume scale trough,
+.widget-backlight scale trough {
+  background: var(--card-hover);
+  border-radius: 99px;
+  min-height: 6px;
+}
+
+.widget-volume scale trough highlight,
+.widget-backlight scale trough highlight {
+  background: var(--accent);
+  border-radius: 99px;
+}
+
+.widget-volume scale slider,
+.widget-backlight scale slider {
+  background: var(--accent);
+  border-radius: 99px;
+  min-width: 16px;
+  min-height: 16px;
+}
+
+.per-app-volume {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--card-border);
+}
+
+.widget-title {
+  margin: 12px 6px 4px 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.widget-title > button {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.widget-title > button:hover {
+  background: var(--card-hover);
+}
+
+.widget-dnd {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin: 6px 4px 10px 4px;
+  font-size: 13px;
+}
+
+.widget-dnd > switch {
+  background: var(--card-hover);
+  border-radius: 99px;
+  border: 1px solid var(--card-border);
+}
+
+.widget-dnd > switch:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.widget-dnd > switch slider {
+  background: #ffffff;
+  border-radius: 99px;
+}
+
+.notification-row .notification-background {
+  padding: 5px 4px;
+}
+
+.notification-row .notification-background .notification {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.notification-row .notification-background .notification .summary {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.notification-row .notification-background .notification .body {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.notification-row .notification-background .notification .time {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.close-button {
+  background: var(--card-hover);
+  color: var(--text-color);
+  border-radius: 99px;
+  min-width: 22px;
+  min-height: 22px;
+  margin: 6px;
+}
+
+.close-button:hover {
+  background: var(--accent-soft);
+}
+
+.widget-notifications > label {
+  color: var(--text-muted);
+  margin: 24px 0;
+  font-size: 13px;
+}

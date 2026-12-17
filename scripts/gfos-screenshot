@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Windows-style Snipping Tool wrapper
+# Usage: gfos-screenshot [region|full]
+
+MODE="${1:-region}"
+OUT_DIR="${XDG_PICTURES_DIR:-$HOME/Pictures}/Screenshots"
+mkdir -p "$OUT_DIR"
+OUT_FILE="$OUT_DIR/screenshot-$(date +%Y-%m-%d_%H-%M-%S).png"
+
+case "$MODE" in
+    region)
+        GEOM="$(slurp 2>/dev/null || true)"
+        [ -z "$GEOM" ] && exit 0
+        if command -v satty >/dev/null 2>&1; then
+            grim -g "$GEOM" -t ppm - | satty --filename - --output-filename "$OUT_FILE"
+        else
+            grim -g "$GEOM" "$OUT_FILE"
+            wl-copy < "$OUT_FILE"
+            notify-send -a "GFOS" -i "$OUT_FILE" "Screenshot saved" "Copied to clipboard and saved to Pictures/Screenshots" || true
+        fi
+        ;;
+    full)
+        grim "$OUT_FILE"
+        wl-copy < "$OUT_FILE"
+        notify-send -a "GFOS" -i "$OUT_FILE" "Screenshot saved" "Copied to clipboard and saved to Pictures/Screenshots" || true
+        ;;
+    *)
+        echo "Usage: gfos-screenshot [region|full]" >&2
+        exit 1
+        ;;
+esac

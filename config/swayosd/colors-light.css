@@ -1,0 +1,5 @@
+@define-color osd_bg rgba(248, 249, 252, 0.94);
+@define-color osd_border #c4cae0;
+@define-color osd_text #1e2230;
+@define-color osd_track #e2e6f2;
+@define-color osd_accent #5264d8;
